@@ -5,8 +5,8 @@
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f0f0f;color:#fff}
 header{background:#FFCD11;color:#000;padding:10px 12px;display:flex;justify-content:space-between;font-weight:900;font-size:13px}
 header span{background:#000;color:#FFCD11;padding:5px 10px;border-radius:20px}
-/* --- MAQUINA REDUCIDA, CIRCUITO GRANDE --- */
-.layout{display:grid;grid-template-columns:280px 360px 1fr;height:calc(100vh - 44px)}
+/* PUNTO MEDIO - MAQUINA NI MUY GRANDE NI MUY CHICA */
+.layout{display:grid;grid-template-columns:300px 440px 1fr;height:calc(100vh - 44px)}
 .cab{background:#1c1c1c;padding:10px;overflow:auto;border-right:3px solid #FFCD11}
 .mid{background:linear-gradient(#aee7ff,#e8f7ff 55%,#c9a86a);position:relative;overflow:hidden;border-right:3px solid #FFCD11}
 .circ{background:#fff;color:#111;padding:8px;overflow:auto;display:flex;flex-direction:column}
@@ -18,20 +18,20 @@ button{border:0;border-radius:10px;padding:9px;font-weight:900;cursor:pointer}
 .joy{width:125px;height:125px;border-radius:50%;background:#333;border:4px solid #777;margin:8px auto;position:relative}
 .knob{width:44px;height:44px;background:#FFCD11;border:3px solid #000;border-radius:50%;position:absolute;left:40px;top:40px}
 input[type=range]{width:100%}
-.flow{stroke-dasharray:9 7;animation:dash .35s linear infinite}.off{animation:none;opacity:.12}
-.flowPilot{stroke-dasharray:3 5;animation:dash .8s linear infinite}
+.flow{stroke-dasharray:9 7;animation:dash .35s linear infinite}.off{animation:none;opacity:.15}
+.flowPilot{stroke-dasharray:2 4;animation:dash .9s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(1px)}75%{transform:translateX(-1px)}}
 .moving{animation:shake .15s infinite}
 @keyframes dust{0%{opacity:.9;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-30px) scale(1.8)}}
 .dust{position:absolute;width:14px;height:14px;background:#c9a86a;border-radius:50%;animation:dust .8s forwards}
 @keyframes arrowUp{0%{transform:translateY(10px);opacity:0}50%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
-.arrow{position:absolute;font-size:32px;animation:arrowUp .7s infinite}
+.arrow{position:absolute;font-size:34px;animation:arrowUp .7s infinite}
 .zoomCyl{background:#fff;border:3px solid #000;border-radius:12px;padding:8px;color:#000;margin-top:8px}
 .bar{height:18px;background:#ddd;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#3b6cff,#00c853);transition:width .1s}
 @media(max-width:900px){.layout{grid-template-columns:1fr;height:auto}.mid{height:560px}.circ{height:700px}}
 </style></head><body>
-<header><div>CAT 395 • BOOM 3 / 48 • ¡MOVIMIENTO VISIBLE! • CIRCUITO GRANDE</div><span id="rpmTop">MOTOR APAGADO</span></header>
+<header><div>CAT 395 • BOOM 3 / 48 • ¡MOVIMIENTO VISIBLE!</div><span id="rpmTop">MOTOR APAGADO</span></header>
 <div class="layout">
 <div class="cab">
 <div class="card" style="text-align:center"><b>🔑 CABINA</b><br><br><button class="key" id="keyBtn">OFF</button><div style="font-size:12px" id="keyTxt">Gira la llave</div><br><span style="background:#333;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:900" id="lampP">PILOTO</span> <span style="background:#c62828;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:900" id="lampL">🔒 BLOQUEO</span></div>
@@ -62,32 +62,50 @@ input[type=range]{width:100%}
 </div>
 </div>
 
+<!-- CIRCUITO MEJORADO - MAS FIEL AL PLANO ORIGINAL -->
 <div class="circ">
-<div style="display:flex;justify-content:space-between"><b>PLANO COMPLETO - VALVULA 43</b><div><button onclick="zoom(1.25)">＋</button> <button onclick="zoom(0.8)">－</button> <button onclick="zoom(1,true)">⟲</button></div></div>
-<div style="font-size:11px"><span style="color:#e60000">■</span> Presión P1 &nbsp;<span style="color:#ff7f00">■</span> P2 &nbsp;<span style="color:#00a651">■</span> Piloto &nbsp;<span style="color:#0057ff">■</span> Retorno</div>
-<div style="overflow:auto;background:#fff;border:2px solid #000;flex:1"><div id="plano" style="transform-origin:0 0;width:1050px"><svg viewBox="0 0 1050 620" style="width:1050px;height:620px;background:#fff">
-<text x="20" y="30" style="font-size:12px;font-weight:900">HYDRAULIC CIRCUIT - VOL 1 - M0177089-01 - VALVULA 43 TCS-20</text>
-<g><rect x="10" y="380" width="110" height="90" fill="#fff3cd" stroke="#000" stroke-width="2"/><text x="15" y="400" style="font-size:11px;font-weight:900">(24) PUMP GP</text><text x="15" y="415" style="font-size:10px">MAIN - P1 / P2</text><circle cx="65" cy="445" r="10" fill="#fff" stroke="#000"/></g>
-<g><rect x="10" y="480" width="110" height="50" fill="#e8f5e9" stroke="#000"/><text x="15" y="500" style="font-size:11px;font-weight:900">TANQUE</text><text x="15" y="515" style="font-size:10px">(13)(14) FILTER</text></g>
-<g style="font-size:9px;font-weight:900">
-<rect x="140" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="145" y="85">AUXILIARY</text><rect x="155" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="220" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="225" y="85">STICK 2</text><rect x="235" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="300" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="305" y="85">STICK 1</text><rect x="315" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="380" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="385" y="85">BUCKET 2</text><rect x="395" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="460" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="465" y="85">BUCKET 1</text><rect x="475" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="540" y="70" width="80" height="240" fill="#fff0f0" stroke="#e60000" stroke-width="4"/><text x="545" y="85" fill="#e60000">BOOM 2 ★</text><rect id="spool2" x="560" y="120" width="42" height="90" fill="#ffe082" stroke="#000" stroke-width="2"/><text x="545" y="235" fill="#e60000">A2 HEAD</text><text x="545" y="250" fill="#0057ff">B2 ROD</text>
-<rect x="630" y="70" width="80" height="240" fill="#fff0f0" stroke="#e60000" stroke-width="4"/><text x="635" y="85" fill="#e60000">BOOM 1 ★</text><rect id="spool1" x="650" y="120" width="42" height="90" fill="#ffe082" stroke="#000" stroke-width="2"/><text x="635" y="235" fill="#e60000">A2 HEAD</text><text x="635" y="250" fill="#0057ff">B2 ROD</text>
-<rect x="720" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="725" y="85">SWING</text><rect x="735" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="800" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="805" y="85">TRAVEL</text><rect x="815" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
-<rect x="880" y="70" width="72" height="240" fill="#fff" stroke="#000" stroke-width="2"/><text x="885" y="85">STRAIGHT</text><rect x="895" y="120" width="42" height="90" fill="#f5f5f5" stroke="#000"/>
+<div style="display:flex;justify-content:space-between"><b>PLANO COMPLETO - VALVULA 43 - COMO TU PDF</b><div><button onclick="zoom(1.25)">＋</button> <button onclick="zoom(0.8)">－</button> <button onclick="zoom(1,true)">⟲</button></div></div>
+<div style="font-size:11px"><span style="color:#e60000">■</span> Presión P1 &nbsp;<span style="color:#ff7f00">■</span> P2 &nbsp;<span style="color:#00a651">■</span> Piloto &nbsp;<span style="color:#0057ff">■</span> Retorno &nbsp;<span style="color:#999">■</span> Otros circuitos</div>
+<div style="overflow:auto;background:#fdfdf8;border:2px solid #000;flex:1"><div id="plano" style="transform-origin:0 0;width:1080px"><svg viewBox="0 0 1080 640" style="width:1080px;height:640px;background:#fdfdf8">
+<text x="15" y="22" style="font-size:11px;font-weight:900">HYDRAULIC CIRCUIT - VOL 1 - M0177089-01 - 545-5592 - VALVULA PRINCIPAL 43 TCS-20</text>
+<text x="15" y="36" style="font-size:9px">P1 = BOMBA 1 &nbsp; P2 = BOMBA 2 &nbsp; Pp = PILOTO &nbsp; T = TANQUE &nbsp; A2/B2 = BOOM</text>
+<!-- LINEAS PRINCIPALES COMO EN EL PLANO -->
+<line x1="10" y1="52" x2="1070" y2="52" stroke="#000" stroke-width=".6"/><line x1="10" y1="300" x2="1070" y2="300" stroke="#000" stroke-width=".6"/><line x1="10" y1="540" x2="1070" y2="540" stroke="#000" stroke-width=".6"/>
+<text x="15" y="48" style="font-size:8px">P1 / P2 - LINEA DE PRESION</text><text x="15" y="296" style="font-size:8px">LINEA PILOTO Pp</text><text x="15" y="536" style="font-size:8px">RETORNO A TANQUE</text>
+<!-- BOMBAS + TANQUE + FILTROS ABAJO IZQ -->
+<g><rect x="10" y="380" width="115" height="95" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="15" y="398" style="font-size:10px;font-weight:900">(24) PUMP GP</text><text x="15" y="412" style="font-size:9px">MAIN HYD PUMP</text><text x="15" y="426" style="font-size:9px">P1 ● P2 ●</text><circle cx="40" cy="450" r="11" fill="#fff" stroke="#000"/><circle cx="85" cy="450" r="11" fill="#fff" stroke="#000"/><text x="15" y="470" style="font-size:8px">LS1 LS2</text></g>
+<g><rect x="10" y="485" width="115" height="55" fill="#fff" stroke="#000"/><text x="15" y="503" style="font-size:10px;font-weight:900">TANQUE (13)(14)</text><text x="15" y="518" style="font-size:9px">RETURN FILTER</text><text x="15" y="532" style="font-size:9px">SUCTION FILTER</text></g>
+<g><rect x="135" y="380" width="95" height="55" fill="#fff" stroke="#000"/><text x="140" y="398" style="font-size:9px;font-weight:900">(52) RELIEF</text><text x="140" y="412" style="font-size:9px">LEFT - 350 bar</text><text x="140" y="426" style="font-size:9px">◇</text></g>
+<g><rect x="135" y="445" width="95" height="55" fill="#fff" stroke="#000"/><text x="140" y="463" style="font-size:9px;font-weight:900">(53) RELIEF</text><text x="140" y="478" style="font-size:9px">RIGHT - 350 bar</text></g>
+<g><rect x="135" y="510" width="95" height="45" fill="#fff" stroke="#000"/><text x="140" y="528" style="font-size:9px;font-weight:900">(51) CHECK</text><text x="140" y="542" style="font-size:9px">VALVE</text></g>
+<!-- VALVULA 43 - 10 CARRETES CON SIMBOLO MAS REAL -->
+<g style="font-size:8px;font-weight:900">
+<rect x="250" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="255" y="84">AUXILIARY</text><text x="255" y="95">A1 B1</text><rect x="265" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="265" y1="140" x2="303" y2="140" stroke="#000"/><line x1="265" y1="165" x2="303" y2="165" stroke="#000"/><line x1="284" y1="110" x2="284" y2="195" stroke="#000"/>
+<rect x="325" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="330" y="84">STICK 2</text><text x="330" y="95">A3 B3</text><rect x="340" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="340" y1="140" x2="378" y2="140" stroke="#000"/><line x1="340" y1="165" x2="378" y2="165" stroke="#000"/><line x1="359" y1="110" x2="359" y2="195" stroke="#000"/>
+<rect x="400" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="405" y="84">STICK 1</text><text x="405" y="95">A1 B1</text><rect x="415" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="415" y1="140" x2="453" y2="140" stroke="#000"/><line x1="415" y1="165" x2="453" y2="165" stroke="#000"/><line x1="434" y1="110" x2="434" y2="195" stroke="#000"/>
+<rect x="475" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="480" y="84">BUCKET 2</text><text x="480" y="95">A2 B2</text><rect x="490" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="490" y1="140" x2="528" y2="140" stroke="#000"/><line x1="490" y1="165" x2="528" y2="165" stroke="#000"/><line x1="509" y1="110" x2="509" y2="195" stroke="#000"/>
+<rect x="550" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="555" y="84">BUCKET 1</text><text x="555" y="95">A1 B1</text><rect x="565" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="565" y1="140" x2="603" y2="140" stroke="#000"/><line x1="565" y1="165" x2="603" y2="165" stroke="#000"/><line x1="584" y1="110" x2="584" y2="195" stroke="#000"/>
+<!-- BOOM 2 -->
+<rect x="625" y="70" width="78" height="230" fill="#fff5f5" stroke="#e60000" stroke-width="3"/><text x="630" y="84" fill="#e60000">BOOM 2 ★</text><text x="630" y="95" fill="#e60000">A2 B2</text><rect id="spool2" x="642" y="110" width="42" height="85" fill="#ffe082" stroke="#000" stroke-width="1.5"/><line x1="642" y1="140" x2="684" y2="140" stroke="#000"/><line x1="642" y1="165" x2="684" y2="165" stroke="#000"/><line x1="663" y1="110" x2="663" y2="195" stroke="#000"/><text x="630" y="230" fill="#e60000">A2 → HEAD</text><text x="630" y="244" fill="#0057ff">B2 → ROD</text><text x="630" y="258" style="font-size:7px">(15) BLCV</text>
+<!-- BOOM 1 -->
+<rect x="710" y="70" width="78" height="230" fill="#fff5f5" stroke="#e60000" stroke-width="3"/><text x="715" y="84" fill="#e60000">BOOM 1 ★</text><text x="715" y="95" fill="#e60000">A2 B2</text><rect id="spool1" x="727" y="110" width="42" height="85" fill="#ffe082" stroke="#000" stroke-width="1.5"/><line x1="727" y1="140" x2="769" y2="140" stroke="#000"/><line x1="727" y1="165" x2="769" y2="165" stroke="#000"/><line x1="748" y1="110" x2="748" y2="195" stroke="#000"/><text x="715" y="230" fill="#e60000">A2 → HEAD</text><text x="715" y="244" fill="#0057ff">B2 → ROD</text>
+<rect x="795" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="800" y="84">SWING</text><text x="800" y="95">A B</text><rect x="810" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="810" y1="140" x2="848" y2="140" stroke="#000"/><line x1="810" y1="165" x2="848" y2="165" stroke="#000"/>
+<rect x="870" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="875" y="84">TRAVEL</text><text x="875" y="95">L / R</text><rect x="885" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="885" y1="140" x2="923" y2="140" stroke="#000"/><line x1="885" y1="165" x2="923" y2="165" stroke="#000"/>
+<rect x="945" y="70" width="68" height="230" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="950" y="84">STRAIGHT</text><text x="950" y="95">TRAVEL</text><rect x="960" y="110" width="38" height="85" fill="#f8f8f8" stroke="#000"/><line x1="960" y1="140" x2="998" y2="140" stroke="#000"/><line x1="960" y1="165" x2="998" y2="165" stroke="#000"/>
 </g>
-<g><rect x="760" y="330" width="270" height="85" fill="#e8f5e9" stroke="#000" stroke-width="2"/><text x="770" y="350" style="font-size:11px;font-weight:900">(3) BOOM CYL LH - 622-1044</text><text x="770" y="365" style="font-size:10px">HEAD - Sensor 29</text><rect x="770" y="375" width="250" height="18" fill="#3b6cff"/><rect id="rodPlano" x="900" y="378" width="60" height="12" fill="#ddd" stroke="#000"/><text x="770" y="405" style="font-size:10px;font-weight:900" fill="#e60000">A2 IN</text><text x="900" y="405" style="font-size:10px;font-weight:900" fill="#0057ff">B2 OUT</text></g>
-<g><rect x="760" y="425" width="270" height="85" fill="#e8f5e9" stroke="#000" stroke-width="2"/><text x="770" y="445" style="font-size:11px;font-weight:900">(48) BOOM CYL RH - 622-1044</text><rect x="770" y="470" width="250" height="18" fill="#3b6cff"/><rect x="900" y="473" width="60" height="12" fill="#ddd" stroke="#000"/></g>
-<path id="lP1" class="flow off" d="M65 380 L65 340 L581 340 L581 310" fill="none" stroke="#e60000" stroke-width="4"/>
-<path id="lP2" class="flow off" d="M90 380 L90 355 L671 355 L671 310" fill="none" stroke="#ff7f00" stroke-width="4"/>
-<path id="lA2" class="flow off" d="M581 70 L581 40 L900 40 L900 330 L860 330" fill="none" stroke="#e60000" stroke-width="4"/>
-<path id="lB2" class="flow off" d="M860 425 L860 460 L671 460 L671 310 L671 520 L65 520 L65 480" fill="none" stroke="#0057ff" stroke-width="4"/>
-<path id="lPilot" class="flowPilot off" d="M10 420 L140 420 L140 300 L581 300" fill="none" stroke="#00a651" stroke-width="2"/>
+<!-- CILINDROS + SENSORES -->
+<g><rect x="760" y="330" width="300" height="88" fill="#e8f5e9" stroke="#000" stroke-width="1.5"/><text x="770" y="348" style="font-size:10px;font-weight:900">(3) BOOM CYL LH - 622-1044</text><text x="770" y="362" style="font-size:9px">HEAD END - Sensor (29) 338-0317 &nbsp; ROD - (30)</text><rect x="770" y="370" width="260" height="18" fill="#3b6cff" stroke="#000"/><rect id="rodPlano" x="920" y="373" width="60" height="12" fill="#ddd" stroke="#000"/><text x="770" y="408" style="font-size:9px;font-weight:900" fill="#e60000">A2 IN - SUBIR</text><text x="920" y="408" style="font-size:9px;font-weight:900" fill="#0057ff">B2 OUT</text></g>
+<g><rect x="760" y="428" width="300" height="88" fill="#e8f5e9" stroke="#000" stroke-width="1.5"/><text x="770" y="446" style="font-size:10px;font-weight:900">(48) BOOM CYL RH - 622-1044</text><text x="770" y="460" style="font-size:9px">HEAD - Sensor (33) &nbsp; ROD - Sensor (34)</text><rect x="770" y="468" width="260" height="18" fill="#3b6cff" stroke="#000"/><rect x="920" y="471" width="60" height="12" fill="#ddd" stroke="#000"/><text x="770" y="506" style="font-size:9px;font-weight:900" fill="#e60000">A2 IN</text><text x="920" y="506" style="font-size:9px;font-weight:900" fill="#0057ff">B2 OUT</text></g>
+<g><rect x="250" y="330" width="110" height="42" fill="#fff" stroke="#000"/><text x="255" y="348" style="font-size:9px;font-weight:900">(40) SENSOR STICK</text><text x="255" y="362" style="font-size:8px">HEAD END</text><rect x="380" y="330" width="110" height="42" fill="#fff" stroke="#000"/><text x="385" y="348" style="font-size:9px;font-weight:900">(39) SENSOR STICK</text><text x="385" y="362" style="font-size:8px">ROD END</text><rect x="510" y="330" width="110" height="42" fill="#fff" stroke="#000"/><text x="515" y="348" style="font-size:9px;font-weight:900">(12) PILOT VALVE</text><text x="515" y="362" style="font-size:8px">LOCK / UNLOCK</text></g>
+<!-- LINEAS TENUES OTROS CIRCUITOS - COMO EN TU FOTO -->
+<path d="M284 300 L284 380 L359 380 L359 300" fill="none" stroke="#999" stroke-width=".8"/><path d="M434 300 L434 380 L509 380 L509 300" fill="none" stroke="#999" stroke-width=".8"/><path d="M584 300 L584 380 L829 380 L829 300" fill="none" stroke="#8b5a2b" stroke-width=".8"/><path d="M904 300 L904 380 L979 380 L979 300" fill="none" stroke="#8b5a2b" stroke-width=".8"/>
+<!-- LINEAS BOOM PROTAGONISTA -->
+<path id="lP1" class="flow off" d="M40 380 L40 340 L663 340 L663 300" fill="none" stroke="#e60000" stroke-width="3.5"/>
+<path id="lP2" class="flow off" d="M85 380 L85 355 L748 355 L748 300" fill="none" stroke="#ff7f00" stroke-width="3.5"/>
+<path id="lA2" class="flow off" d="M663 70 L663 52 L920 52 L920 330 L860 330" fill="none" stroke="#e60000" stroke-width="3.5"/>
+<path id="lB2" class="flow off" d="M860 428 L860 480 L748 480 L748 300 L748 540 L70 540 L70 485" fill="none" stroke="#0057ff" stroke-width="3.5"/>
+<path id="lPilot" class="flowPilot off" d="M10 420 L250 420 L250 300 L663 300 L748 300" fill="none" stroke="#00a651" stroke-width="1.8"/>
+<text x="15" y="625" style="font-size:9px">A2 = BOOM UP • B2 = BOOM DOWN • (15) BLCV evita caída de pluma • (51) CHECK evita retorno • (52)(53) RELIEF protegen por sobrepresión</text>
 </svg></div></div>
 <div id="msgCirc" style="background:#fff3cd;padding:8px;border-radius:8px;font-size:12px;margin-top:6px">Pulsa VER MOVIMIENTO y mira cómo el flujo rojo/azul se anima al mismo tiempo que la pluma.</div>
 </div>
